@@ -1,0 +1,59 @@
+CICLO TDD — Sistema de Gerenciamento de Notas
+==============================================
+
+RED → GREEN → REFACTOR
+
+
+--- ETAPA 1: cadastrar_nota ---
+
+RED:
+  Escrevi o teste test_cadastrar_nota_valida() antes de qualquer implementação.
+  Ao rodar pytest, o teste falhou com ImportError pois a classe SistemaNotas não existia.
+
+GREEN:
+  Criei a classe SistemaNotas com o método cadastrar_nota() aceitando qualquer valor.
+  O teste passou.
+
+REFACTOR:
+  Adicionei a validação de tipo e intervalo (0 a 10), levantando ValueError para entradas inválidas.
+  Escrevi os testes de nota inválida (acima de 10, negativa, string) — todos passaram.
+
+
+--- ETAPA 2: calcular_media ---
+
+RED:
+  Escrevi test_calcular_media_correta() com duas notas cadastradas.
+  Falhou pois o método calcular_media() não existia.
+
+GREEN:
+  Implementei calcular_media() somando as notas e dividindo pelo total.
+  O teste passou.
+
+REFACTOR:
+  Adicionei tratamento para lista vazia (ValueError).
+  Escrevi test_calcular_media_sem_notas() e test_calcular_media_nota_unica() — ambos passaram.
+
+
+--- ETAPA 3: verificar_situacao ---
+
+RED:
+  Escrevi test_situacao_aprovado() com média 7.5.
+  Falhou pois verificar_situacao() não existia.
+
+GREEN:
+  Implementei verificar_situacao() com as três condições:
+    >= 7 → "Aprovado"
+    >= 5 → "Recuperação"
+    < 5  → "Reprovado"
+  O teste passou.
+
+REFACTOR:
+  Escrevi testes para os limites exatos (média = 7 e média = 5) para garantir que
+  as fronteiras das condições estavam corretas. Todos passaram sem alteração no código.
+
+
+--- EXECUÇÃO DOS TESTES ---
+
+Comando utilizado:
+  pytest test_notas.py -v
+
